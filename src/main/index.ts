@@ -3,6 +3,7 @@ import { Person } from './gen/greet';
 import { SetThemeRequest } from './gen/app';
 import { GreetServiceDescriptor, AppServiceDescriptor } from './gen/ipc_service';
 import * as process from "node:process";
+import { setUpMenu } from './menu';
 
 // Create a new window.
 const win = new BrowserWindow()
@@ -11,6 +12,7 @@ win.setSize({ width: 800, height: 650 })
 win.setWindowTitleVisible(false)
 win.setWindowTitlebarVisible(process.platform !== 'darwin')
 win.centerWindow()
+setUpMenu(win)
 win.show()
 
 // Handle the IPC calls from the renderer process.

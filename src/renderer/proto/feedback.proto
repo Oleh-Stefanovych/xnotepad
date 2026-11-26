@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+import "google/protobuf/empty.proto";
+
+message FeedbackRequest {
+  string text = 1;
+}
+
+message FeedbackResult {
+  // One of "sent", "not-enabled" or "failed".
+  string status = 1;
+}
+
+service FeedbackService {
+  rpc SendFeedback(FeedbackRequest) returns (FeedbackResult);
+}
+
+// Tells the renderer to open the feedback form, e.g. from the Help menu.
+service FeedbackEventsService {
+  rpc OnOpenFeedback(google.protobuf.Empty) returns (stream google.protobuf.Empty);
+}
