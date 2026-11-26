@@ -33,5 +33,19 @@
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
     </div>
+
+    <dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-title">
+        <form id="feedback-form" method="dialog">
+            <h2 id="feedback-title">Send feedback</h2>
+            <!-- Keep maxlength in sync with MAX_FEEDBACK_LENGTH in src/main/menu.ts. -->
+            <textarea id="feedback-text" aria-label="Your feedback" placeholder="Tell us what you think" maxlength="5000" rows="6" required></textarea>
+            <div class="feedback-footer">
+                <span id="feedback-count" class="feedback-count">0 / 5000</span>
+                <button id="feedback-cancel" type="button" class="secondary">Cancel</button>
+                <button id="feedback-send" type="submit" disabled>Send</button>
+            </div>
+            <p id="feedback-status" class="feedback-status" role="status"></p>
+        </form>
+    </dialog>
 </body>
 </html>

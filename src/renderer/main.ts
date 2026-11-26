@@ -1,4 +1,5 @@
 import { ipc } from './gen/ipc';
+import './feedback';
 
 const greetInput = document.querySelector("#greet-input") as HTMLInputElement;
 const btn = document.querySelector("#greet-btn") as HTMLInputElement;

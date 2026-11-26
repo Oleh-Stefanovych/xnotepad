@@ -198,3 +198,93 @@ button:hover {
     width: 14px;
     height: 14px;
 }
+
+.feedback-dialog {
+    width: min(480px, calc(100vw - 48px));
+    box-sizing: border-box;
+    padding: 24px;
+    border: 1px solid #e4e4e7;
+    border-radius: 12px;
+    color: inherit;
+    background-color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.feedback-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.feedback-dialog h2 {
+    margin: 0 0 16px;
+    font-size: 1.25rem;
+}
+
+.feedback-dialog textarea {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    font: inherit;
+    font-size: 14px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    padding: 10px;
+    outline: none;
+    color: black;
+    background-color: white;
+}
+
+.feedback-footer {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.feedback-count {
+    flex: 1;
+    font-size: 12px;
+    color: #71717a;
+}
+
+button.secondary {
+    color: #1f1f1f;
+    background-color: #f4f4f5;
+}
+
+button.secondary:hover {
+    background-color: #e4e4e7;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.feedback-status {
+    margin: 12px 0 0;
+    min-height: 1.5em;
+    font-size: 14px;
+}
+
+:root.dark .feedback-dialog {
+    border-color: #3f3f46;
+    background-color: #27272a;
+}
+
+:root.dark .feedback-dialog textarea {
+    color: white;
+    background-color: #202020;
+    border-color: #757575;
+}
+
+:root.dark .feedback-count {
+    color: #a1a1aa;
+}
+
+:root.dark button.secondary {
+    color: #e6e6e6;
+    background-color: #3f3f46;
+}
+
+:root.dark button.secondary:hover {
+    background-color: #52525b;
+}
