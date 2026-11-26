@@ -1,33 +1,19 @@
 {
   "app": {
-    "name": "Desktop",
-    "version": {
-      "major": "0",
-      "minor": "0",
-      "patch": "1"
-    },
-    "author": "",
-    "copyright": "",
-    "description": "",
-    "locales": [
-      "en-US"
-    ],
-    "trustedOrigins": [],
-    "updateServerUrl": "",
-    "schemes": [],
+    "name": "xNotepad",
     "bundle": {
       "macOS": {
-        "executableName": "",
+        "bundleID": "com.company.xNotepad",
+        "executableName": "xNotepad",
         "icon": "assets/app.icns",
-        "bundleID": "com.mobrowser.desktopapp",
         "extraInfo": "",
-        "codesignIdentity": "",
+        "codesignIdentity": "${MACOS_CODESIGN_IDENTITY}",
         "codesignEntitlements": "assets/entitlements.plist",
         "fileAssociations": [],
-        "teamID": "",
-        "appleID": "",
+        "teamID": "${MACOS_TEAM_ID}",
+        "appleID": "${MACOS_APPLE_ID}",
         "provisioningProfile": "",
-        "password": "",
+        "password": "${MACOS_APPLE_PASSWORD}",
         "extras": [],
         "installer": {
           "dmg": {
@@ -64,23 +50,23 @@
         }
       },
       "Windows": {
-        "executableName": "",
-        "icon": "assets/app.ico",
-        "signCommand": "",
-        "fileAssociations": [],
-        "extras": [],
         "installer": {
           "exe": {
+            "packageId": "com.company.xNotepad",
             "name": "",
             "icon": "assets/app.ico",
             "installationGif": "",
-            "packageId": "com.mobrowser.desktopapp",
-            "installationFolderName": "Desktop",
-            "displayName": "Desktop",
+            "installationFolderName": "xNotepad",
+            "displayName": "xNotepad",
             "shortcuts": "Desktop,StartMenuRoot",
             "deltaStrategy": "BestSpeed"
           }
-        }
+        },
+        "executableName": "xNotepad",
+        "icon": "assets/app.ico",
+        "signCommand": "",
+        "fileAssociations": [],
+        "extras": []
       },
       "Linux": {
         "executableName": "",
@@ -88,7 +74,21 @@
         "fileAssociations": [],
         "extras": []
       }
-    }
+    },
+    "version": {
+      "major": "0",
+      "minor": "0",
+      "patch": "1"
+    },
+    "author": "",
+    "copyright": "",
+    "description": "",
+    "locales": [
+      "en-US"
+    ],
+    "trustedOrigins": [],
+    "updateServerUrl": "",
+    "schemes": []
   },
   "automation": {
     "mode": "interactive"

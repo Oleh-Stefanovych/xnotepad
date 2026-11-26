@@ -1,4 +1,4 @@
-# Desktop
+# xNotepad
 
 A desktop application built with MōBrowser and Vanilla TypeScript.
 
