@@ -37,14 +37,29 @@
     <dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-title">
         <form id="feedback-form" method="dialog">
             <h2 id="feedback-title">Send feedback</h2>
-            <!-- Keep maxlength in sync with MAX_FEEDBACK_LENGTH in src/main/menu.ts. -->
+            <!-- Keep the maxlength values in sync with src/main/menu.ts. -->
             <textarea id="feedback-text" aria-label="Your feedback" placeholder="Tell us what you think" maxlength="5000" rows="6" required></textarea>
+            <span id="feedback-count" class="feedback-count">0 / 5000</span>
+            <label class="feedback-field">
+                <span>Category (optional)</span>
+                <select id="feedback-category">
+                    <option value="">Choose a category</option>
+                    <option value="bug">Bug</option>
+                    <option value="feature">Feature request</option>
+                    <option value="question">Question</option>
+                    <option value="other">Other</option>
+                </select>
+            </label>
+            <label class="feedback-field">
+                <span>Email (optional)</span>
+                <input id="feedback-email" type="email" maxlength="254" autocomplete="email" aria-describedby="feedback-email-hint"/>
+            </label>
+            <p id="feedback-email-hint" class="feedback-hint">We use it only to reply to you.</p>
             <div class="feedback-footer">
-                <span id="feedback-count" class="feedback-count">0 / 5000</span>
+                <p id="feedback-status" class="feedback-status" role="status"></p>
                 <button id="feedback-cancel" type="button" class="secondary">Cancel</button>
                 <button id="feedback-send" type="submit" disabled>Send</button>
             </div>
-            <p id="feedback-status" class="feedback-status" role="status"></p>
         </form>
     </dialog>
 </body>

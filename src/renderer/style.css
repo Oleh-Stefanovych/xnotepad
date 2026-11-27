@@ -233,16 +233,42 @@ button:hover {
     background-color: white;
 }
 
+.feedback-count {
+    display: block;
+    text-align: right;
+    font-size: 12px;
+    color: #71717a;
+}
+
+.feedback-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.feedback-field input,
+.feedback-field select {
+    font: inherit;
+    font-size: 14px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    padding: 9px 10px;
+    color: black;
+    background-color: white;
+}
+
+.feedback-hint {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #71717a;
+}
+
 .feedback-footer {
     display: flex;
     align-items: center;
-    margin-top: 12px;
-}
-
-.feedback-count {
-    flex: 1;
-    font-size: 12px;
-    color: #71717a;
+    margin-top: 20px;
 }
 
 button.secondary {
@@ -260,9 +286,17 @@ button:disabled {
 }
 
 .feedback-status {
-    margin: 12px 0 0;
-    min-height: 1.5em;
+    flex: 1;
+    margin: 0;
     font-size: 14px;
+}
+
+.feedback-status.error {
+    color: #b91c1c;
+}
+
+:root.dark .feedback-status.error {
+    color: #f87171;
 }
 
 :root.dark .feedback-dialog {
@@ -276,7 +310,15 @@ button:disabled {
     border-color: #757575;
 }
 
-:root.dark .feedback-count {
+:root.dark .feedback-field input,
+:root.dark .feedback-field select {
+    color: white;
+    background-color: #202020;
+    border-color: #757575;
+}
+
+:root.dark .feedback-count,
+:root.dark .feedback-hint {
     color: #a1a1aa;
 }
 
