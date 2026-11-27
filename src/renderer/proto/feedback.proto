@@ -2,13 +2,17 @@ syntax = "proto3";
 
 import "google/protobuf/empty.proto";
 
+// What the user entered in the feedback form.
 message FeedbackRequest {
   string text = 1;
+  // "bug", "feature", "question", "other", or empty when not chosen.
+  string category = 2;
+  // Empty when the user left the optional field blank.
+  string email = 3;
 }
 
 message FeedbackResult {
-  // One of "sent", "not-enabled" or "failed".
-  string status = 1;
+  bool accepted = 1;
 }
 
 service FeedbackService {
