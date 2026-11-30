@@ -3,6 +3,7 @@ import * as process from 'node:process';
 import { FeedbackRequest } from './gen/feedback';
 import { FeedbackEventsServiceDescriptor, FeedbackServiceDescriptor } from './gen/ipc_service';
 import { FeedbackCategory, sendFeedback } from './feedback';
+import { forgetAttachments, pickFiles, readAttachments } from './attachments';
 
 // Keep in sync with the form's maxlength attributes in src/renderer/index.html.
 const MAX_TEXT_LENGTH = 5000;
@@ -16,8 +17,11 @@ export function setUpMenu(win: BrowserWindow) {
   ipc.registerService(FeedbackServiceDescriptor, {
     async SendFeedback(request: FeedbackRequest) {
       const text = request.text.trim().slice(0, MAX_TEXT_LENGTH);
-      if (!text) return { accepted: false };
-      const accepted = await sendFeedback({
+      if (!text) return { accepted: false, filesFailed: false, problem: '' };
+      // Files stay picked until the feedback is sent, so a refusal can be retried.
+      const attachments = await readAttachments(request.fileIds);
+      if (typeof attachments === 'string') return { accepted: false, filesFailed: false, problem: attachments };
+      const outcome = await sendFeedback({
         text,
         category: CATEGORIES.includes(request.category) ? request.category as FeedbackCategory : undefined,
         email: request.email.trim().slice(0, MAX_EMAIL_LENGTH),
@@ -26,8 +30,13 @@ export function setUpMenu(win: BrowserWindow) {
           theme: app.theme,
           windowSize: `${win.size.width}x${win.size.height}`,
         },
+        attachments: attachments.length > 0 ? attachments : undefined,
       });
-      return { accepted };
+      if (outcome.accepted) forgetAttachments(request.fileIds);
+      return { ...outcome, problem: '' };
+    },
+    async PickFiles() {
+      return { files: await pickFiles(win) };
     },
   })
 

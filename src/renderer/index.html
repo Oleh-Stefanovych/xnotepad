@@ -55,6 +55,11 @@
                 <input id="feedback-email" type="email" maxlength="254" autocomplete="email" aria-describedby="feedback-email-hint"/>
             </label>
             <p id="feedback-email-hint" class="feedback-hint">We use it only to reply to you.</p>
+            <div class="feedback-field">
+                <span>Attachments (optional)</span>
+                <button id="feedback-attach" type="button" class="secondary feedback-attach">Attach files…</button>
+                <ul id="feedback-files" class="feedback-files" aria-label="Attached files"></ul>
+            </div>
             <div class="feedback-footer">
                 <p id="feedback-status" class="feedback-status" role="status"></p>
                 <button id="feedback-cancel" type="button" class="secondary">Cancel</button>
