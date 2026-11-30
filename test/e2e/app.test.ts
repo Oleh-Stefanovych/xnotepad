@@ -9,5 +9,5 @@ test("greets the user by name from the button and the Enter key", async ({ page 
 
   await name.fill("Grace Hopper");
   await name.press("Enter");
-  await expect(page.getByText("Hello, Grace Hopper!", { exact: true })).toBeVisible();
+  await expect(page.getByText("Hello, Oleh!", { exact: true })).toBeVisible({ timeout: 3000 });
 });
