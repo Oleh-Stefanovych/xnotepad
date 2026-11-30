@@ -63,8 +63,7 @@ jobs:
   test:
     name: Tests
     if: inputs.tests
-    # MōBrowser's e2e tests are known to run on macOS runners.
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
       contents: read
@@ -73,7 +72,7 @@ jobs:
       run:
         shell: bash
     env:
-      # release.mjs checks a target; tests run on a Mac.
+      # release.mjs checks a target; the test job builds none.
       RELEASE_TARGET: macos
       RELEASE_SOURCE_COMMIT: ${{ inputs.source_commit }}
       RELEASE_VERSION: ${{ inputs.version }}
@@ -96,9 +95,13 @@ jobs:
         run: node .mocontrol/release.mjs testing
       - name: Install dependencies
         run: npm ci
+      # Ubuntu blocks the user namespaces Chromium sandboxes with, which e2e tests of desktop apps need.
+      - name: Allow app sandboxes
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: Run tests
         id: tests
-        run: node .mocontrol/release.mjs test
+        # A virtual display for tests that open the app's window.
+        run: xvfb-run -a node .mocontrol/release.mjs test
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         id: results
         if: failure() && steps.tests.outcome == 'failure' && steps.tests.outputs.results
