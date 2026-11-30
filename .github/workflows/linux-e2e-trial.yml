@@ -1,0 +1,15 @@
+name: Linux e2e trial
+on:
+  push:
+    branches: [trial/linux-e2e]
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: xvfb-run -a npm test
