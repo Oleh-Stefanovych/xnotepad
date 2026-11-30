@@ -9,14 +9,33 @@ message FeedbackRequest {
   string category = 2;
   // Empty when the user left the optional field blank.
   string email = 3;
+  // IDs from PickFiles of the files the user attached, in order.
+  repeated string file_ids = 4;
 }
 
 message FeedbackResult {
   bool accepted = 1;
+  // True when the text was saved but some files could not be attached.
+  bool files_failed = 2;
+  // Set when the files stopped the feedback from being sent, e.g. a file is too large.
+  string problem = 3;
+}
+
+// A file the user picked; the app keeps its path and never shows it.
+message PickedFile {
+  string id = 1;
+  string name = 2;
+  uint32 size = 3;
+}
+
+message PickFilesResult {
+  repeated PickedFile files = 1;
 }
 
 service FeedbackService {
   rpc SendFeedback(FeedbackRequest) returns (FeedbackResult);
+  // Shows the file picker and returns the files the user chose.
+  rpc PickFiles(google.protobuf.Empty) returns (PickFilesResult);
 }
 
 // Tells the renderer to open the feedback form, e.g. from the Help menu.
