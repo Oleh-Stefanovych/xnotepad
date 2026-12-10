@@ -4,6 +4,7 @@ import { SetThemeRequest } from './gen/app';
 import { GreetServiceDescriptor, AppServiceDescriptor } from './gen/ipc_service';
 import * as process from "node:process";
 import { setUpMenu } from './menu';
+import { checkForUpdatesAtStartup } from './updates';
 
 // Create a new window.
 const win = new BrowserWindow()
@@ -14,6 +15,7 @@ win.setWindowTitlebarVisible(process.platform !== 'darwin')
 win.centerWindow()
 setUpMenu(win)
 win.show()
+checkForUpdatesAtStartup(win)
 
 // Handle the IPC calls from the renderer process.
 ipc.registerService(GreetServiceDescriptor, {
