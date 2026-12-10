@@ -4,6 +4,7 @@ import { FeedbackRequest } from './gen/feedback';
 import { FeedbackEventsServiceDescriptor, FeedbackServiceDescriptor } from './gen/ipc_service';
 import { FeedbackCategory, sendFeedback } from './feedback';
 import { forgetAttachments, pickFiles, readAttachments } from './attachments';
+import { checkForUpdatesMenuItem } from './updates';
 
 // Keep in sync with the form's maxlength attributes in src/renderer/index.html.
 const MAX_TEXT_LENGTH = 5000;
@@ -40,9 +41,12 @@ export function setUpMenu(win: BrowserWindow) {
     },
   })
 
+  // Empty in builds made outside Drover releases, so no update control shows.
+  const updateItem = checkForUpdatesMenuItem(win);
   const helpMenu = new MenuWithRole({
     role: 'helpMenu',
     items: [
+      ...(updateItem ? [updateItem, 'separator' as const] : []),
       new MenuItem({
         id: 'sendFeedback',
         label: 'Send feedback…',
@@ -68,7 +72,10 @@ export function setUpMenu(win: BrowserWindow) {
       items: [
         new MenuWithRole({
           role: 'macAppMenu',
-          items: ['macHideApp', 'macHideOthers', 'macShowAll', 'separator', 'quit'],
+          items: [
+            ...(updateItem ? [updateItem, 'separator' as const] : []),
+            'macHideApp', 'macHideOthers', 'macShowAll', 'separator', 'quit',
+          ],
         }),
         new MenuWithRole({ role: 'fileMenu', items: ['closeWindow'] }),
         editMenu,

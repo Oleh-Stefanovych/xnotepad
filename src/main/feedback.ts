@@ -18,8 +18,8 @@ function systemInfo() {
 }
 
 // Where this app's feedback goes. The key identifies the app and is not a secret.
-const FEEDBACK_URL = 'https://ingest.stage.appdrover.com/v1';
-const FEEDBACK_KEY = 'c8bd41c4b3878d9e4a9231d1f2ccf4f3';
+const FEEDBACK_URL = 'https://ingest.appdrover.com/v1';
+const FEEDBACK_KEY = '3c212165b7a8e4ee5f84c5aed50def11';
 
 export type FeedbackCategory = 'bug' | 'feature' | 'question' | 'other';
 
